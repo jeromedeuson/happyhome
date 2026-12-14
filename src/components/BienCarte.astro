@@ -1,0 +1,23 @@
+---
+const { bien, lien } = Astro.props;
+const Balise = lien ? 'a' : 'article';
+---
+<Balise class={`carte bien ${lien ? 'carte-lien' : ''}`} href={lien}>
+  <div class="bien-photo">
+    {bien.photo
+      ? <img src={bien.photo} alt={`${bien.titre} à ${bien.commune}`} loading="lazy" />
+      : <span>Photo à fournir</span>}
+  </div>
+  <div class="bien-corps">
+    {bien.exemple && <p class="bandeau-exemple">Exemple à remplacer</p>}
+    <p class="bien-commune">{bien.type} · {bien.commune}</p>
+    <h3>{bien.titre}</h3>
+    <ul class="bien-infos">
+      {bien.chambres != null && <li>{bien.chambres} chambre{bien.chambres > 1 ? 's' : ''}</li>}
+      {(bien.surface ?? bien.surfaceHabitable) && <li>{bien.surface ?? bien.surfaceHabitable} m²</li>}
+    </ul>
+    {bien.visite && <p class="bien-visite">{bien.visite}</p>}
+    {bien.texte && <p>{bien.texte}</p>}
+    <p class="bien-prix">{bien.prix}</p>
+  </div>
+</Balise>

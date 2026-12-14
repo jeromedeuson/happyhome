@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import BienCarte from '../components/BienCarte.astro';
+import Rappel from '../components/Rappel.astro';
+import neufs from '../data/biens-neufs.json';
+const biens = [...neufs.biens].sort((a, b) => a.ordre - b.ordre);
+---
+<Base
+  titre="Construire ou acheter neuf"
+  description="Maisons et appartements neufs à visiter tout de suite, avec Jérôme Deuson, qui travaille depuis 15 ans avec des promoteurs de la région."
+>
+  <section class="section">
+    <div class="conteneur">
+      <p class="surtitre">Happy Home Builder</p>
+      <h1>Construire ou acheter neuf</h1>
+      <p class="chapeau">
+        Depuis 15 ans, je travaille avec Sotraba, Thomas &amp; Piron et d’autres promoteurs.
+        Je connais les chantiers, les plans et les délais. Je vous dis ce qui est prêt, ce qui ne l’est pas, et ce qui vous conviendra.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-claire">
+    <div class="conteneur">
+      <h2>À visiter tout de suite</h2>
+      <p>Ces biens sont terminés ou ont un modèle à visiter. Appelez-moi, on fixe une visite.</p>
+      <div class="grille grille-3" style="margin-top:2rem">
+        {biens.map((b) => <BienCarte bien={b} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur texte">
+      <h2>Acheter neuf, concrètement</h2>
+      <p>
+        On regarde ensemble votre budget, ce que la banque peut suivre, et les frais à prévoir (TVA, notaire).
+        Je vous explique le contrat et le paiement par tranches, au rythme du chantier.
+        Et je reste votre contact jusqu’à la remise des clés.
+      </p>
+      <Rappel titre={'Une visite, une question\u00a0?'} />
+    </div>
+  </section>
+</Base>

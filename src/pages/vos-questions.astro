@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import AFournir from '../components/AFournir.astro';
+import Rappel from '../components/Rappel.astro';
+
+// Les questions qu'on pose le plus souvent à Jérôme.
+// Chaque question attend sa capsule vidéo (lien YouTube ou fichier vidéo).
+const questions = [
+  { q: 'Combien vaut ma maison ?', video: '' },
+  { q: 'Faut-il faire des travaux avant de vendre ?', video: '' },
+  { q: 'Que faire de la citerne à mazout quand on vend ?', video: '' },
+  { q: 'Le PEB, c’est obligatoire ? Et ça coûte combien ?', video: '' },
+  { q: 'On hérite d’une maison à plusieurs : par où commencer ?', video: '' },
+];
+
+// Fiches pratiques écrites, signées et datées par Jérôme.
+const fiches = [
+  { titre: 'La citerne à mazout', date: '' },
+  { titre: 'Le certificat PEB', date: '' },
+  { titre: 'La succession, pas à pas', date: '' },
+];
+---
+<Base
+  titre="Vos questions, mes réponses"
+  description="Les questions qu’on pose vraiment à Jérôme Deuson sur la vente, le PEB, la citerne ou la succession, et ses réponses en vidéo."
+>
+  <section class="section">
+    <div class="conteneur texte">
+      <p class="surtitre">Vos questions, mes réponses</p>
+      <h1>Ce qu’on me demande vraiment</h1>
+      <p class="chapeau">
+        Des vraies questions de clients, et mes réponses en vidéo de deux minutes. Pas de grands articles&nbsp;:
+        juste ce qu’il faut savoir.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur texte">
+      <h2>En vidéo</h2>
+      {questions.map((item) => (
+        <div class="question">
+          <h3>{item.q}</h3>
+          {item.video
+            ? <p><a href={item.video} rel="noopener">Regarder la réponse</a></p>
+            : <AFournir titre="capsule vidéo">Jérôme répond face caméra, en deux minutes.</AFournir>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section-claire">
+    <div class="conteneur texte">
+      <h2>Le podcast</h2>
+      <AFournir titre="lien du podcast">Le nom du podcast, le lien d’écoute et les derniers épisodes.</AFournir>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <h2>Fiches pratiques</h2>
+      <p class="texte">Quelques fiches courtes, écrites et signées par Jérôme, avec la date de mise à jour.</p>
+      <div class="grille grille-3" style="margin-top:1.5rem">
+        {fiches.map((f) => (
+          <article class="carte">
+            <h3>{f.titre}</h3>
+            <AFournir titre="texte de la fiche">Écrite par Jérôme, avec sa signature et la date.</AFournir>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-claire">
+    <div class="conteneur texte">
+      <Rappel titre={'Votre question n’y est pas\u00a0?'} />
+    </div>
+  </section>
+</Base>

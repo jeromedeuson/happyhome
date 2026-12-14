@@ -1,0 +1,25 @@
+# Même redirections, pour Netlify ou Cloudflare Pages (si le site y est hébergé).
+/a-propos/                                     /contact/#jerome      301
+/a-propos                                      /contact/#jerome      301
+/acheter-un-bien-immobilier/*                  /a-vendre/            301
+/acheter-un-bien-immobilier                    /a-vendre/            301
+/nos-services/vendre-un-bien-immobilier/*      /vendre/              301
+/nos-services/vendre-un-bien-immobilier        /vendre/              301
+/nos-services/estimation-immobiliere/*         /vendre/#estimation   301
+/nos-services/estimation-immobiliere           /vendre/#estimation   301
+/nos-services/*                                /vendre/              301
+/politique-de-confidentialite/*                /vie-privee/          301
+/politique-de-confidentialite                  /vie-privee/          301
+/appartements-fosses/*                         /a-vendre/            301
+/brugelette-investment-appartements-for-sale/* /a-vendre/            301
+/appartement-maison-bray-binche/*              /a-vendre/            301
+/enghien/*                                     /a-vendre/            301
+/bien/*                                        /a-vendre/            301
+/category/*                                    /vos-questions/       301
+/feed/*                                        /                     301
+/sitemap_index.xml                             /sitemap-index.xml    301
+/page-sitemap.xml                              /sitemap-index.xml    301
+/post-sitemap.xml                              /sitemap-index.xml    301
+/category-sitemap.xml                          /sitemap-index.xml    301
+/local-sitemap.xml                             /sitemap-index.xml    301
+/ page_id=:id                                  /                     301

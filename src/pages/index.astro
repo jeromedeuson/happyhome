@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import BoutonTel from '../components/BoutonTel.astro';
+import Etapes from '../components/Etapes.astro';
+import BienCarte from '../components/BienCarte.astro';
+import Bureau from '../components/Bureau.astro';
+import Rappel from '../components/Rappel.astro';
+import Avis from '../components/Avis.astro';
+import AFournir from '../components/AFournir.astro';
+import { SITE } from '../config.js';
+import neufs from '../data/biens-neufs.json';
+import secondeMain from '../data/bien-seconde-main.json';
+
+const biensNeufs = [...neufs.biens].sort((a, b) => a.ordre - b.ordre).slice(0, 3);
+const bien = secondeMain.bien;
+---
+<Base
+  description="Jérôme Deuson, agent immobilier à Arquennes. Vendre, acheter neuf, régler une succession ou un souci d’urbanisme : un seul interlocuteur, qui décroche lui-même. 0476 29 23 73."
+>
+  <section class="ouverture">
+    <div class="conteneur ouverture-grille">
+      <div>
+        <p class="surtitre">Jérôme Deuson, agent immobilier</p>
+        <h1>Un souci immobilier&nbsp;? <em>J’ai quelqu’un pour ça.</em></h1>
+        <p class="chapeau">
+          Vendre une maison, acheter neuf, régler une succession, débloquer un permis.
+          Vous m’appelez, je m’en occupe, et si ce n’est pas mon métier, je connais la bonne personne.
+        </p>
+        <div class="ouverture-actions">
+          <BoutonTel />
+          <a class="bouton bouton-clair" href="#rappel">Être rappelé</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        {SITE.portrait
+          ? <img src={SITE.portrait} alt="Jérôme Deuson" width="800" height="1000" />
+          : <AFournir titre="photo de Jérôme">
+              Un vrai portrait, souriant, de face. Pas de photo de banque d’images.
+            </AFournir>}
+        <figcaption class="portrait-legende">
+          <strong>Jérôme Deuson</strong>
+          C’est moi qui décroche, et c’est moi qui viens chez vous.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <p class="surtitre">Ce que je fais pour vous</p>
+      <h2>Un seul numéro pour tout ce qui touche à la maison</h2>
+      <div class="grille grille-3" style="margin-top:2rem">
+        <a class="carte carte-lien" href="/vendre/">
+          <h3>Vendre</h3>
+          <p>Prix, papiers, visites, compromis. Je vous accompagne jusque chez le notaire.</p>
+          <span class="plus">Comment se passe une vente</span>
+        </a>
+        <a class="carte carte-lien" href="/construire/">
+          <h3>Construire ou acheter neuf</h3>
+          <p>Des maisons et appartements neufs, prêts à visiter. Je les connais de l’intérieur.</p>
+          <span class="plus">Voir le neuf</span>
+        </a>
+        <a class="carte carte-lien" href="/un-souci/">
+          <h3>Un souci&nbsp;?</h3>
+          <p>Succession, séparation, problème d’urbanisme, question pour le notaire. On démêle ensemble.</p>
+          <span class="plus">Voir comment je peux aider</span>
+        </a>
+      </div>
+      <p style="margin-top:1.5rem">
+        Bientôt aussi&nbsp;: <a href="/trouver/">trouver le bien qu’il vous faut</a> et <a href="/amenager/">aménager votre intérieur</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-petrole">
+    <div class="conteneur">
+      <p class="surtitre">Pourquoi me faire confiance</p>
+      <h2>Peu de dossiers, beaucoup d’attention</h2>
+      <div class="preuves" style="margin-top:2rem">
+        <div class="preuve">
+          <p class="preuve-chiffre">15 ans</p>
+          <p>de collaboration avec Sotraba, Thomas &amp; Piron et d’autres promoteurs et acteurs du secteur.</p>
+        </div>
+        <div class="preuve">
+          <p class="preuve-chiffre">5 mandats</p>
+          <p>jamais plus en même temps. Votre maison n’est pas un numéro dans une pile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <p class="surtitre">Vendre votre bien</p>
+      <h2>Une vente en 5 étapes, sans surprise</h2>
+      <p class="chapeau">Voici comment ça se passe, et ce que ça coûte à chaque étape.</p>
+      <Etapes avecCouts={false} />
+      <p style="margin-top:1.5rem"><a class="bouton" href="/vendre/">Le détail, avec les coûts</a></p>
+    </div>
+  </section>
+
+  <section class="section section-claire">
+    <div class="conteneur">
+      <p class="surtitre">À vendre en ce moment</p>
+      <h2>Du neuf, à visiter tout de suite</h2>
+      <div class="grille grille-3" style="margin-top:2rem">
+        {biensNeufs.map((b) => <BienCarte bien={b} />)}
+      </div>
+      <p style="margin-top:1.5rem"><a class="bouton" href="/a-vendre/">Tous les biens à vendre</a></p>
+
+      {bien ? (
+        <div class="carte" style="margin-top:3rem">
+          <p class="surtitre">Le bien du moment</p>
+          {bien.exemple && <p class="bandeau-exemple">Exemple à remplacer</p>}
+          <h3>{bien.titre} à {bien.commune}</h3>
+          <p>{bien.accroche}</p>
+          <p><a class="bouton" href={`/a-vendre/${bien.slug}/`}>Voir ce bien</a></p>
+        </div>
+      ) : (
+        <div class="carte" style="margin-top:3rem">
+          <p class="surtitre">Le bien du moment</p>
+          <h3>Le prochain bien arrive.</h3>
+          <p>Vous vendez&nbsp;? <a href="/vendre/">Parlons-en.</a></p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <p class="surtitre">Ils m’ont fait confiance</p>
+      <h2>Ce que disent mes clients</h2>
+      <Avis />
+    </div>
+  </section>
+
+  <section class="section section-jaune">
+    <div class="conteneur">
+      <p class="surtitre">Vos questions, mes réponses</p>
+      <h2>Des réponses courtes, en vidéo</h2>
+      <p class="chapeau">Une question par vidéo, en deux minutes. Ce qu’on me demande vraiment, et ce que je réponds.</p>
+      <p><a class="bouton" href="/vos-questions/">Voir les questions</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <Bureau />
+    </div>
+  </section>
+
+  <section class="section section-claire">
+    <div class="conteneur texte">
+      <Rappel />
+    </div>
+  </section>
+</Base>

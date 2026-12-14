@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Bureau from '../components/Bureau.astro';
+import Rappel from '../components/Rappel.astro';
+import AFournir from '../components/AFournir.astro';
+---
+<Base
+  titre="Contact"
+  description="Appelez Jérôme Deuson au 0476 29 23 73, c’est lui qui décroche. Bureau : 121 Chaussée de Nivelles, 7181 Arquennes. Rendez-vous chez vous ou au bureau."
+>
+  <section class="section">
+    <div class="conteneur">
+      <p class="surtitre">Contact</p>
+      <h1>Parlons-en</h1>
+      <p class="chapeau">Un coup de fil suffit. Pas de standard, pas de formulaire à rallonge.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur"><Bureau /></div>
+  </section>
+
+  <section class="section section-claire">
+    <div class="conteneur texte"><Rappel /></div>
+  </section>
+
+  <section class="section" id="jerome">
+    <div class="conteneur texte">
+      <p class="surtitre">Qui vous répond</p>
+      <h2>Jérôme Deuson</h2>
+      <AFournir titre="quelques lignes de Jérôme sur lui-même">
+        Son parcours, pourquoi Happy Home, ce qui le fait se lever le matin. Écrit par lui, à la première personne.
+      </AFournir>
+    </div>
+  </section>
+</Base>

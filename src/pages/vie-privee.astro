@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import AFournir from '../components/AFournir.astro';
+import { SITE } from '../config.js';
+---
+<Base titre="Vie privée" description="Comment Happy Home Immo utilise vos données : seulement pour vous rappeler.">
+  <section class="section">
+    <div class="conteneur texte">
+      <h1>Vie privée</h1>
+      <p class="bandeau-exemple">Page à faire valider avant la mise en ligne.</p>
+      <p>
+        Quand vous remplissez le formulaire «&nbsp;Rappelez-moi&nbsp;», vous me donnez votre nom et votre numéro de téléphone.
+        Je m’en sers pour une seule chose&nbsp;: vous rappeler. Je ne les vends pas et je ne les donne à personne.
+      </p>
+      <p>
+        Ce site n’utilise pas de cookies publicitaires et ne suit pas vos visites. Les polices de caractères sont hébergées sur le site lui-même.
+      </p>
+      <p>
+        Vous voulez savoir ce que j’ai gardé à votre sujet, le corriger ou le faire effacer&nbsp;?
+        Écrivez-moi à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+      <AFournir titre="compléments RGPD">
+        Responsable du traitement (société et numéro BCE), durée de conservation, droit de plainte auprès de l’Autorité de protection des données.
+      </AFournir>
+    </div>
+  </section>
+</Base>

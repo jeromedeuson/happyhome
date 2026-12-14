@@ -1,0 +1,22 @@
+---
+import { SITE } from '../config.js';
+const { titre = 'Rappelez-moi' } = Astro.props;
+---
+<form class="rappel" id="rappel" method="post" action={SITE.formulaire}>
+  <h2>{titre}</h2>
+  <p>Laissez votre nom et votre numéro. Je vous rappelle moi-même.</p>
+  <div class="champ">
+    <label for="rappel-nom">Votre nom</label>
+    <input id="rappel-nom" name="nom" type="text" autocomplete="name" required />
+  </div>
+  <div class="champ">
+    <label for="rappel-tel">Votre téléphone</label>
+    <input id="rappel-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required />
+  </div>
+  <div class="piege" aria-hidden="true">
+    <label for="rappel-site">Ne pas remplir</label>
+    <input id="rappel-site" name="site" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <button class="bouton bouton-jaune" type="submit">Je veux être rappelé</button>
+  <p class="petit">Votre numéro sert uniquement à vous rappeler. <a href="/vie-privee/">Vie privée</a></p>
+</form>

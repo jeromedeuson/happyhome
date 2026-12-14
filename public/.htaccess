@@ -1,0 +1,54 @@
+# Happy Home Immo : configuration Apache (la plupart des hébergeurs belges).
+# Redirections 301 de l'ancien site WordPress vers le nouveau site,
+# pour garder le référencement Google.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Toujours en https et sans www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://happyhome.immo%{REQUEST_URI} [R=301,L]
+
+# Anciennes adresses du type /?page_id=42 ou /?p=123
+RewriteCond %{QUERY_STRING} (^|&)(page_id|p)=\d+ [NC]
+RewriteRule ^$ /? [R=301,L]
+
+# Pages
+RewriteRule ^a-propos/?$ /contact/#jerome [R=301,NE,L]
+RewriteRule ^acheter-un-bien-immobilier/?$ /a-vendre/ [R=301,L]
+RewriteRule ^nos-services/vendre-un-bien-immobilier/?$ /vendre/ [R=301,L]
+RewriteRule ^nos-services/estimation-immobiliere/?$ /vendre/#estimation [R=301,NE,L]
+RewriteRule ^nos-services/?$ /vendre/ [R=301,L]
+RewriteRule ^politique-de-confidentialite/?$ /vie-privee/ [R=301,L]
+
+# Anciennes pages de projets neufs
+RewriteRule ^appartements-fosses/?$ /a-vendre/ [R=301,L]
+RewriteRule ^brugelette-investment-appartements-for-sale/?$ /a-vendre/ [R=301,L]
+RewriteRule ^appartement-maison-bray-binche/?$ /a-vendre/ [R=301,L]
+RewriteRule ^enghien/?$ /a-vendre/ [R=301,L]
+
+# Anciennes fiches de biens (Whise) et catégories du blog
+RewriteRule ^bien/ /a-vendre/ [R=301,L]
+RewriteRule ^category/ /vos-questions/ [R=301,L]
+
+# Restes de WordPress
+RewriteRule ^(feed|comments/feed)/?$ / [R=301,L]
+RewriteRule ^wp-(content|includes|admin|login\.php|json) - [G,L]
+RewriteRule ^xmlrpc\.php$ - [G,L]
+RewriteRule ^(sitemap_index|page-sitemap|post-sitemap|category-sitemap|local-sitemap)\.xml$ /sitemap-index.xml [R=301,L]
+
+# Bien de seconde main vendu : ajoutez une ligne comme celle-ci
+# RewriteRule ^a-vendre/maison-nivelles/?$ /a-vendre/ [R=301,L]
+
+# Pages en cache plus longtemps pour les polices et les images
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType text/css "access plus 1 year"
+</IfModule>

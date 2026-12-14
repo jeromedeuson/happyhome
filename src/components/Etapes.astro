@@ -1,0 +1,40 @@
+---
+// Le déroulé d'une vente. Les montants restent à valider par Jérôme.
+const { avecCouts = true } = Astro.props;
+const etapes = [
+  {
+    titre: 'On se rencontre',
+    texte: 'Chez vous ou au bureau. Vous me racontez votre situation, je visite le bien et je vous dis franchement ce que j’en pense.',
+    cout: 'Gratuit et sans engagement.',
+  },
+  {
+    titre: 'Je vous donne un prix réaliste',
+    texte: 'Je compare avec les ventes récentes du quartier. Je vous explique comment j’arrive à ce prix, chiffres à l’appui.',
+    cout: 'Gratuit.',
+  },
+  {
+    titre: 'On prépare les papiers',
+    texte: 'Certificat PEB, contrôle électrique, citerne, renseignements urbanistiques : je vous dis ce qu’il faut et j’appelle les bonnes personnes.',
+    cout: 'Les certificats sont à votre charge. Montants indicatifs à compléter.',
+  },
+  {
+    titre: 'Je fais les visites',
+    texte: 'Photos, annonce, visites : je m’en occupe moi-même. Je vous appelle après chaque visite pour vous dire ce qui s’est dit.',
+    cout: 'Compris dans mes honoraires.',
+  },
+  {
+    titre: 'De l’offre à l’acte',
+    texte: 'Je négocie avec l’acheteur, je prépare le compromis et je suis le dossier jusqu’à la signature chez le notaire.',
+    cout: 'Mes honoraires sont payés seulement si la vente se fait. Montant à compléter.',
+  },
+];
+---
+<ol class="etapes">
+  {etapes.map((e) => (
+    <li>
+      <h3>{e.titre}</h3>
+      <p>{e.texte}</p>
+      {avecCouts && <p class="cout"><strong>Ce que ça coûte&nbsp;:</strong> {e.cout}</p>}
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Etapes from '../components/Etapes.astro';
+import Rappel from '../components/Rappel.astro';
+import BoutonTel from '../components/BoutonTel.astro';
+import AFournir from '../components/AFournir.astro';
+---
+<Base
+  titre="Vendre votre maison ou votre appartement"
+  description="Vendre avec Jérôme Deuson, agent immobilier à Arquennes : un prix réaliste, les papiers en ordre, les visites faites par lui. Le déroulé en 5 étapes et ce que ça coûte."
+>
+  <section class="section">
+    <div class="conteneur">
+      <p class="surtitre">Vendre</p>
+      <h1>Vendre votre bien, étape par étape</h1>
+      <p class="chapeau">
+        Vendre une maison, c’est souvent vendre des années de souvenirs. Je prends le temps de bien faire.
+        C’est pour ça que je ne prends jamais plus de 5 mandats en même temps.
+      </p>
+      <Etapes />
+    </div>
+  </section>
+
+  <section class="section" id="estimation">
+    <div class="conteneur texte">
+      <p class="surtitre">Combien vaut votre bien&nbsp;?</p>
+      <h2>Une estimation honnête</h2>
+      <p>
+        Je viens voir le bien, je regarde les ventes récentes dans votre rue et votre quartier, et je vous donne un prix.
+        Pas un prix flatteur pour décrocher le mandat&nbsp;: un prix auquel votre bien se vendra.
+      </p>
+      <p>Vous n’êtes pas encore décidé à vendre&nbsp;? Ce n’est pas grave. On peut en parler quand même.</p>
+      <BoutonTel />
+    </div>
+  </section>
+
+  <section class="section section-claire" id="honoraires">
+    <div class="conteneur texte">
+      <p class="surtitre">Ce que ça coûte</p>
+      <h2>Mes honoraires, en clair</h2>
+      <AFournir titre="montant des honoraires (à valider avant la mise en ligne)">
+        Le pourcentage ou le forfait, TVA comprise, ce qu’il inclut et ce qu’il n’inclut pas.
+        Ainsi qu’une idée du prix des certificats (PEB, contrôle électrique, citerne) à charge du vendeur.
+      </AFournir>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur texte">
+      <Rappel titre="Parlons de votre vente" />
+    </div>
+  </section>
+</Base>

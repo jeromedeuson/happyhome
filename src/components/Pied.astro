@@ -1,0 +1,46 @@
+---
+import { SITE } from '../config.js';
+const annee = new Date().getFullYear();
+---
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied-grille">
+      <div>
+        <h2>Happy Home Immo</h2>
+        <p>Un seul interlocuteur, Jérôme, et son carnet d’adresses.</p>
+        <address class="adresse" style="font-size:1rem">
+          {SITE.adresse.rue}<br />{SITE.adresse.codePostal} {SITE.adresse.commune}
+        </address>
+        <p style="margin-top:1rem">
+          <a href={`tel:${SITE.telephoneLien}`}><strong>{SITE.telephone}</strong></a><br />
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+      </div>
+      <div>
+        <h2>Ce que je fais</h2>
+        <ul>
+          <li><a href="/vendre/">Vendre votre bien</a></li>
+          <li><a href="/a-vendre/">Nos biens à vendre</a></li>
+          <li><a href="/construire/">Construire ou acheter neuf</a></li>
+          <li><a href="/un-souci/">Un souci&nbsp;? Succession, séparation, urbanisme</a></li>
+          <li><a href="/vos-questions/">Vos questions, mes réponses</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Infos pratiques</h2>
+        <ul>
+          <li><a href="/contact/">Contact et accès au bureau</a></li>
+          <li><a href="/mentions-legales/">Mentions légales</a></li>
+          <li><a href="/vie-privee/">Vie privée</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="pied-bas">
+      © {annee} Happy Home Immo · Agent immobilier agréé IPI n° {SITE.ipi} · BCE {SITE.bce}
+    </p>
+  </div>
+</footer>
+<nav class="barre-appel" aria-label="Contact rapide">
+  <a class="tel" href={`tel:${SITE.telephoneLien}`}>Appeler Jérôme</a>
+  <a class="rappel" href="/contact/#rappel">Être rappelé</a>
+</nav>

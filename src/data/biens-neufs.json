@@ -1,0 +1,47 @@
+{
+  "_aide": "Biens neufs épinglés (une dizaine). Retirez une ligne quand le bien est vendu. 'ordre' fixe la place dans la liste. 'exemple: true' affiche un bandeau « Exemple » : supprimez ces lignes et mettez les vrais biens. 'photo' est un chemin dans public/images/ (ex. /images/neuf/mon-bien.jpg) ou laissez vide.",
+  "biens": [
+    {
+      "id": "exemple-appartement-1",
+      "ordre": 1,
+      "exemple": true,
+      "titre": "Appartement 2 chambres avec terrasse",
+      "commune": "Commune à compléter",
+      "type": "Appartement",
+      "chambres": 2,
+      "surface": 85,
+      "prix": "Prix à compléter",
+      "visite": "Appartement témoin visitable sur rendez-vous",
+      "photo": "",
+      "texte": "Deux ou trois phrases écrites par Jérôme : ce qui plaît dans ce bien, pour qui il est fait."
+    },
+    {
+      "id": "exemple-maison-1",
+      "ordre": 2,
+      "exemple": true,
+      "titre": "Maison 3 chambres avec jardin",
+      "commune": "Commune à compléter",
+      "type": "Maison",
+      "chambres": 3,
+      "surface": 130,
+      "prix": "Prix à compléter",
+      "visite": "Maison terminée, visitable tout de suite",
+      "photo": "",
+      "texte": "Deux ou trois phrases écrites par Jérôme : ce qui plaît dans ce bien, pour qui il est fait."
+    },
+    {
+      "id": "exemple-appartement-2",
+      "ordre": 3,
+      "exemple": true,
+      "titre": "Appartement 1 chambre au rez-de-chaussée",
+      "commune": "Commune à compléter",
+      "type": "Appartement",
+      "chambres": 1,
+      "surface": 60,
+      "prix": "Prix à compléter",
+      "visite": "Visite possible cette semaine",
+      "photo": "",
+      "texte": "Deux ou trois phrases écrites par Jérôme : ce qui plaît dans ce bien, pour qui il est fait."
+    }
+  ]
+}

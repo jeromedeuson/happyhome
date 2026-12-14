@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import BoutonTel from '../components/BoutonTel.astro';
+---
+<Base titre="Page introuvable" noindex>
+  <section class="section">
+    <div class="conteneur texte attente">
+      <h1>Cette page n’existe plus.</h1>
+      <p class="chapeau">Le site a changé. Ce que vous cherchiez est sans doute ici&nbsp;:</p>
+      <p><a href="/a-vendre/">Les biens à vendre</a> · <a href="/vendre/">Vendre votre bien</a> · <a href="/contact/">Contact</a></p>
+      <p>Ou plus simple, appelez-moi.</p>
+      <BoutonTel />
+    </div>
+  </section>
+</Base>
