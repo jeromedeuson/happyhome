@@ -1,0 +1,35 @@
+{
+  "_aide": "Un seul bien de seconde main à la fois. Pour dire « pas de bien en ce moment », remplacez tout le bloc 'bien' par null (\"bien\": null). Le 'slug' devient l'adresse de la page : /a-vendre/<slug>/. Quand le bien est vendu, ajoutez une redirection de son adresse vers /a-vendre/ (voir README). Photos : liste de {\"src\": \"/images/a-vendre/salon.jpg\", \"alt\": \"Le salon, côté jardin\"}, la première est la photo principale.",
+  "bien": {
+    "slug": "exemple-maison-a-vendre",
+    "exemple": true,
+    "titre": "Maison 3 chambres avec jardin",
+    "commune": "Commune à compléter",
+    "type": "Maison",
+    "prix": "Prix à compléter",
+    "chambres": 3,
+    "surfaceHabitable": 140,
+    "surfaceTerrain": 600,
+    "seoTitre": "Maison 3 chambres à vendre à [commune] | Happy Home Immo",
+    "seoDescription": "Maison 3 chambres avec jardin à vendre à [commune]. Visite avec Jérôme, qui décroche lui-même : 0476 29 23 73.",
+    "accroche": "Une phrase de Jérôme qui donne envie de visiter.",
+    "description": [
+      "Premier paragraphe écrit par Jérôme : la maison, la rue, la lumière, ce qu’on voit en entrant.",
+      "Deuxième paragraphe : l’état, les travaux faits ou à prévoir, dit simplement.",
+      "Troisième paragraphe : le quartier, les écoles, les commerces, la gare."
+    ],
+    "points": [
+      "Point fort à compléter",
+      "Point fort à compléter",
+      "Point fort à compléter"
+    ],
+    "photos": [],
+    "peb": {
+      "classe": "à compléter",
+      "kwh": "à compléter",
+      "numero": "à compléter"
+    },
+    "revenuCadastral": "à compléter",
+    "urbanisme": "Informations urbanistiques à compléter (affectation au plan de secteur, permis, etc.)."
+  }
+}

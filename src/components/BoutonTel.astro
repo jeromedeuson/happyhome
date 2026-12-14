@@ -1,0 +1,8 @@
+---
+import { SITE } from '../config.js';
+import IconeTel from './IconeTel.astro';
+const { classe = '' } = Astro.props;
+---
+<a class={`bouton-tel ${classe}`} href={`tel:${SITE.telephoneLien}`} aria-label={`Appeler Jérôme au ${SITE.telephone}`}>
+  <IconeTel />{SITE.telephone}
+</a>

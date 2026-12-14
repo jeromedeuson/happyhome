@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import BienCarte from '../../components/BienCarte.astro';
+import BoutonTel from '../../components/BoutonTel.astro';
+import neufs from '../../data/biens-neufs.json';
+import secondeMain from '../../data/bien-seconde-main.json';
+
+const biens = [...neufs.biens].sort((a, b) => a.ordre - b.ordre);
+const bien = secondeMain.bien;
+---
+<Base
+  titre="Biens à vendre"
+  description="Les biens à vendre chez Happy Home Immo : une maison ou un appartement de seconde main mis en avant, et des biens neufs à visiter tout de suite."
+>
+  <section class="section">
+    <div class="conteneur">
+      <p class="surtitre">Nos biens</p>
+      <h1>À vendre en ce moment</h1>
+      <p class="chapeau">Peu de biens, mais je les connais tous. Pour une visite, un coup de fil suffit.</p>
+    </div>
+  </section>
+
+  <section class="section section-jaune">
+    <div class="conteneur">
+      <h2>Le bien du moment</h2>
+      {bien ? (
+        <div class="grille grille-2" style="margin-top:1.5rem;align-items:start">
+          <BienCarte bien={bien} lien={`/a-vendre/${bien.slug}/`} />
+          <div>
+            <p class="chapeau">{bien.accroche}</p>
+            <p><a class="bouton" href={`/a-vendre/${bien.slug}/`}>Tout savoir sur ce bien</a></p>
+          </div>
+        </div>
+      ) : (
+        <div class="attente">
+          <p class="chapeau">Le prochain bien arrive.</p>
+          <h3>Vous vendez&nbsp;? Parlons-en.</h3>
+          <BoutonTel />
+          <p style="margin-top:1rem"><a href="/vendre/">Comment se passe une vente</a></p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <h2>Du neuf, à visiter tout de suite</h2>
+      <div class="grille grille-3" style="margin-top:1.5rem">
+        {biens.map((b) => <BienCarte bien={b} />)}
+      </div>
+    </div>
+  </section>
+</Base>

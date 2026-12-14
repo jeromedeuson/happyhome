@@ -1,0 +1,108 @@
+---
+// Page dédiée au bien de seconde main mis en avant (un seul à la fois).
+import Base from '../../layouts/Base.astro';
+import BoutonTel from '../../components/BoutonTel.astro';
+import Rappel from '../../components/Rappel.astro';
+import AFournir from '../../components/AFournir.astro';
+import secondeMain from '../../data/bien-seconde-main.json';
+import { SITE } from '../../config.js';
+
+export function getStaticPaths() {
+  const bien = secondeMain.bien;
+  return bien ? [{ params: { slug: bien.slug }, props: { bien } }] : [];
+}
+
+const { bien } = Astro.props;
+const photos = bien.photos ?? [];
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': bien.type === 'Appartement' ? 'Apartment' : 'SingleFamilyResidence',
+  name: `${bien.titre} à ${bien.commune}`,
+  description: bien.seoDescription,
+  numberOfRooms: bien.chambres,
+  floorSize: bien.surfaceHabitable ? { '@type': 'QuantitativeValue', value: bien.surfaceHabitable, unitCode: 'MTK' } : undefined,
+  address: { '@type': 'PostalAddress', addressLocality: bien.commune, addressCountry: 'BE' },
+  image: photos.map((p) => new URL(p.src, SITE.url).href),
+};
+---
+<Base
+  titre={bien.seoTitre.replace(/\s*\|\s*Happy Home Immo$/, '')}
+  description={bien.seoDescription}
+  image={photos[0]?.src}
+  noindex={bien.exemple}
+  jsonld={jsonld}
+>
+  <section class="section">
+    <div class="conteneur">
+      <p class="fil"><a href="/a-vendre/">Biens à vendre</a> › {bien.commune}</p>
+      {bien.exemple && <p class="bandeau-exemple">Exemple à remplacer. Cette page n’est pas indexée par Google tant que c’est un exemple.</p>}
+      <p class="surtitre">{bien.type} à vendre · {bien.commune}</p>
+      <h1>{bien.titre}</h1>
+      <p class="chapeau">{bien.accroche}</p>
+
+      <div class="fiche-entete" style="margin-top:2rem">
+        <div class="fiche-galerie">
+          {photos.length > 0 ? (
+            <>
+              <div class="principale"><img src={photos[0].src} alt={photos[0].alt} width="1200" height="800" /></div>
+              {photos.length > 1 && (
+                <div class="miniatures">
+                  {photos.slice(1).map((p) => (
+                    <a href={p.src}><img src={p.src} alt={p.alt} loading="lazy" width="400" height="267" /></a>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <AFournir titre="photos du bien">Une photo principale lumineuse, puis les pièces dans l’ordre de la visite.</AFournir>
+          )}
+        </div>
+
+        <aside class="fiche-resume">
+          <p class="fiche-prix">{bien.prix}</p>
+          <dl>
+            <dt>Type</dt><dd>{bien.type}</dd>
+            {bien.chambres != null && <><dt>Chambres</dt><dd>{bien.chambres}</dd></>}
+            {bien.surfaceHabitable && <><dt>Habitable</dt><dd>{bien.surfaceHabitable} m²</dd></>}
+            {bien.surfaceTerrain && <><dt>Terrain</dt><dd>{bien.surfaceTerrain} m²</dd></>}
+            <dt>PEB</dt><dd>{bien.peb.classe}</dd>
+          </dl>
+          <p><strong>Pour visiter, appelez-moi.</strong> C’est moi qui fais les visites.</p>
+          <BoutonTel />
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur texte">
+      <h2>Ce que j’en dis</h2>
+      {bien.description.map((p) => <p>{p}</p>)}
+      {bien.points?.length > 0 && (
+        <>
+          <h3 style="margin-top:2rem">Les points forts</h3>
+          <ul>{bien.points.map((p) => <li>{p}</li>)}</ul>
+        </>
+      )}
+    </div>
+  </section>
+
+  <section class="section section-claire">
+    <div class="conteneur texte">
+      <h2>Les informations officielles</h2>
+      <dl class="fiche-resume" style="display:grid;grid-template-columns:auto 1fr;gap:0.5rem 1.2rem">
+        <dt>Classe PEB</dt><dd>{bien.peb.classe}</dd>
+        <dt>Consommation</dt><dd>{bien.peb.kwh} kWh/m².an</dd>
+        <dt>N° du certificat PEB</dt><dd>{bien.peb.numero}</dd>
+        <dt>Revenu cadastral</dt><dd>{bien.revenuCadastral}</dd>
+        <dt>Urbanisme</dt><dd>{bien.urbanisme}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur texte">
+      <Rappel titre={'Une visite\u00a0? Je vous rappelle'} />
+    </div>
+  </section>
+</Base>

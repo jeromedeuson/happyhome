@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Rappel from '../components/Rappel.astro';
+import BoutonTel from '../components/BoutonTel.astro';
+const soucis = [
+  {
+    id: 'succession',
+    titre: 'Une succession',
+    texte: 'Une maison à partager entre frères et sœurs, des papiers à retrouver, un notaire à choisir. Je vous aide à y voir clair et à avancer, à votre rythme.',
+  },
+  {
+    id: 'separation',
+    titre: 'Une séparation',
+    texte: 'Qui garde la maison, à quel prix, comment racheter la part de l’autre. Je donne une estimation que chacun peut accepter, et je reste neutre.',
+  },
+  {
+    id: 'urbanisme',
+    titre: 'Un problème d’urbanisme',
+    texte: 'Une véranda sans permis, une annexe non déclarée, un renseignement urbanistique qui bloque la vente. Je sais à qui m’adresser pour régulariser.',
+  },
+  {
+    id: 'notaire',
+    titre: 'Une question pour le notaire',
+    texte: 'Compromis, droits d’enregistrement, donation. Je vous explique en mots simples et je vous mets en contact avec le bon notaire.',
+  },
+];
+---
+<Base
+  titre={"Un souci immobilier\u00a0? Succession, séparation, urbanisme"}
+  description="Succession, séparation, problème d’urbanisme, question pour le notaire : Jérôme Deuson vous aide à démêler la situation et connaît les bonnes personnes."
+>
+  <section class="section">
+    <div class="conteneur">
+      <p class="surtitre">Un souci&nbsp;?</p>
+      <h1>Un souci immobilier&nbsp;? J’ai quelqu’un pour ça.</h1>
+      <p class="chapeau">
+        Certaines situations ne se règlent pas avec une simple annonce. Je vous écoute, je vous explique,
+        et quand il faut un notaire, un géomètre ou un architecte, je vous mets en contact avec quelqu’un de confiance.
+      </p>
+      <div class="grille grille-2" style="margin-top:2rem">
+        {soucis.map((s) => (
+          <article class="carte" id={s.id}>
+            <h2 style="font-size:1.6rem">{s.titre}</h2>
+            <p>{s.texte}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-claire">
+    <div class="conteneur texte">
+      <h2>On commence par un coup de fil</h2>
+      <p>Racontez-moi votre situation. Si je ne suis pas la bonne personne, je vous dirai qui l’est.</p>
+      <BoutonTel />
+      <div style="margin-top:2.5rem"><Rappel /></div>
+    </div>
+  </section>
+</Base>

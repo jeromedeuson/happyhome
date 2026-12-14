@@ -1,0 +1,23 @@
+---
+import donnees from '../data/avis.json';
+import { SITE } from '../config.js';
+import AFournir from './AFournir.astro';
+const { limite = 3 } = Astro.props;
+const avis = donnees.avis.slice(0, limite);
+---
+{avis.length > 0 ? (
+  <div class="grille grille-3">
+    {avis.map((a) => (
+      <figure class="carte avis">
+        <blockquote>«&nbsp;{a.texte}&nbsp;»</blockquote>
+        <figcaption>{a.prenom}, {a.date}, sur Google</figcaption>
+      </figure>
+    ))}
+  </div>
+) : (
+  <AFournir titre="vrais avis Google">
+    Trois avis recopiés mot pour mot depuis la fiche Google de Happy Home Immo, avec le prénom et la date.
+    On les ajoute dans <code>src/data/avis.json</code>. Aucun avis inventé.
+  </AFournir>
+)}
+{SITE.avisGoogle && <p style="margin-top:1.2rem"><a href={SITE.avisGoogle} rel="noopener">Lire tous les avis sur Google</a></p>}

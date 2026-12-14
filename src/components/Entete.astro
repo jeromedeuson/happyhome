@@ -1,0 +1,45 @@
+---
+import BoutonTel from './BoutonTel.astro';
+
+const chemin = Astro.url.pathname;
+const liens = [
+  { href: '/vendre/', texte: 'Vendre' },
+  { href: '/a-vendre/', texte: 'Nos biens' },
+  { href: '/trouver/', texte: 'Trouver', bientot: true },
+  { href: '/construire/', texte: 'Construire' },
+  { href: '/amenager/', texte: 'Aménager', bientot: true },
+  { href: '/un-souci/', texte: 'Un souci ?' },
+  { href: '/vos-questions/', texte: 'Vos questions' },
+  { href: '/contact/', texte: 'Contact' },
+];
+const actif = (href) => chemin === href || chemin.startsWith(href) ? 'page' : undefined;
+---
+<header class="entete">
+  <div class="conteneur entete-haut">
+    <a class="marque" href="/">
+      <span class="marque-logo" aria-hidden="true">HH</span>
+      <span class="marque-nom">Happy Home Immo<span class="marque-sous">Jérôme Deuson, à Arquennes</span></span>
+    </a>
+    <div class="appel">
+      <p class="appel-texte">C’est moi qui décroche.<br />Pas de standard, pas de robot.</p>
+      <BoutonTel />
+    </div>
+  </div>
+  <nav class="conteneur menu menu-bureau" aria-label="Menu principal">
+    <ul>
+      {liens.map((l) => (
+        <li><a href={l.href} aria-current={actif(l.href)}>{l.texte}{l.bientot && <span class="bientot"> (bientôt)</span>}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <details class="conteneur menu-mobile">
+    <summary>Menu</summary>
+    <nav aria-label="Menu principal (mobile)">
+      <ul>
+        {liens.map((l) => (
+          <li><a href={l.href} aria-current={actif(l.href)}>{l.texte}{l.bientot && <span class="bientot"> (bientôt)</span>}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </details>
+</header>

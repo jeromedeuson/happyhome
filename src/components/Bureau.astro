@@ -1,0 +1,24 @@
+---
+import { SITE } from '../config.js';
+import BoutonTel from './BoutonTel.astro';
+---
+<div class="bureau">
+  <div>
+    <p class="surtitre">Le bureau</p>
+    <h2>On se voit chez vous ou au bureau</h2>
+    <p>Je me déplace volontiers. Si vous préférez venir, le bureau est à Arquennes (Seneffe), tout près de Nivelles.</p>
+    <address class="adresse">
+      <strong>Happy Home Immo</strong><br />
+      {SITE.adresse.rue}<br />
+      {SITE.adresse.codePostal} {SITE.adresse.commune}
+    </address>
+    <p style="margin-top:1rem"><a href={SITE.carte} rel="noopener">Voir le bureau sur la carte</a></p>
+  </div>
+  <div>
+    <p class="surtitre">Le plus simple</p>
+    <h2>Appelez-moi</h2>
+    <p>C’est mon numéro. C’est moi qui décroche. Si je suis en visite, je vous rappelle.</p>
+    <BoutonTel />
+    <p style="margin-top:1.2rem">Ou par e-mail&nbsp;: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  </div>
+</div>
